@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Design tokens — exposed as Tailwind utilities (bg-accent, font-serif, text-ink…) */
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-control: #f0f0f0;
+
+  --color-ink: #1a1a1a;
+  --color-ink-2: #666666;
+  --color-ink-3: #888888;
+  --color-ink-4: #aaaaaa;
+  --color-ink-5: #bbbbbb;
+
+  --color-line: #e5e5e5;
+  --color-divider: #f0f0f0;
+
+  --color-accent: #4f46e5;
+  --color-accent-light: #818cf8;
+
+  --color-dark: #1a1a1a;
+  --color-dark-2: #141414;
+  --color-dark-surface: #222222;
+  --color-dark-line: #333333;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* offset anchor jumps so the sticky header doesn't cover section tops */
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Uppercase monospace label used for section eyebrows, tags, meta */
+.mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

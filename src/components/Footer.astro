@@ -1,0 +1,71 @@
+---
+import { profile } from "../data/profile";
+
+const year = new Date().getFullYear();
+
+const navigate = [
+  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#work" },
+  { label: "Testimonials", href: "#testimonials" },
+];
+const elsewhere = profile.socials;
+---
+
+<footer class="bg-dark-2">
+  <div class="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:px-20">
+    <div class="flex flex-col justify-between gap-10 sm:flex-row">
+      <div class="flex flex-col gap-2">
+        <span class="font-serif text-xl font-medium text-canvas">
+          {profile.name}
+        </span>
+        <span class="text-sm text-ink-3">{profile.tagline}</span>
+      </div>
+
+      <div class="flex gap-16 sm:gap-[72px]">
+        <div class="flex flex-col gap-3">
+          <span class="mono-label text-[10px] font-semibold text-ink-2">
+            Navigate
+          </span>
+          {
+            navigate.map((link) => (
+              <a
+                href={link.href}
+                class="text-sm text-ink-5 transition-colors hover:text-canvas"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+        <div class="flex flex-col gap-3">
+          <span class="mono-label text-[10px] font-semibold text-ink-2">
+            Elsewhere
+          </span>
+          {
+            elsewhere.map((link) => (
+              <a
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                class="text-sm text-ink-5 transition-colors hover:text-canvas"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-8 flex flex-col gap-2 border-t border-dark-line pt-6 sm:flex-row sm:justify-between"
+    >
+      <span class="mono-label text-[10px] font-medium text-ink-2">
+        © {year} {profile.name}
+      </span>
+      <span class="mono-label text-[10px] font-medium text-ink-2">
+        Built with Astro
+      </span>
+    </div>
+  </div>
+</footer>

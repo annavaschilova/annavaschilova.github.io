@@ -1,0 +1,55 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section
+  id="top"
+  class="mx-auto flex max-w-7xl flex-col items-center gap-16 px-6 py-20 sm:px-10 md:flex-row md:gap-[72px] md:py-28 lg:px-20"
+>
+  <div class="flex w-full flex-col gap-7">
+    <p class="mono-label text-[11px] font-semibold text-accent">
+      {profile.eyebrow}
+    </p>
+
+    <h1
+      class="font-serif text-4xl font-medium leading-[1.05] text-ink sm:text-5xl lg:text-6xl"
+    >
+      {profile.headline}
+    </h1>
+
+    <p class="max-w-xl text-lg leading-relaxed text-ink-2">
+      {profile.intro}
+    </p>
+
+    <div class="flex flex-wrap items-center gap-3.5">
+      <a
+        href="#work"
+        class="rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+      >
+        View my work
+      </a>
+      <a
+        href="#contact"
+        class="rounded-lg border border-ink-5/70 bg-canvas px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+      >
+        Get in touch
+      </a>
+    </div>
+
+    <div class="flex items-center gap-2.5 pt-2">
+      <span class="inline-block h-2 w-2 rounded-full bg-accent"></span>
+      <span class="mono-label text-[10px] font-medium text-ink-3">
+        {profile.availability}
+      </span>
+    </div>
+  </div>
+
+  <img
+    src="/photo.png"
+    alt={`Portrait of ${profile.name}`}
+    width="420"
+    height="525"
+    loading="eager"
+    class="aspect-[4/5] w-full max-w-[420px] shrink-0 rounded-xl border border-line object-cover"
+  />
+</section>

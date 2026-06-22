@@ -1,0 +1,44 @@
+---
+import { experience } from "../data/experience";
+---
+
+<section id="experience" class="border-y border-line bg-surface">
+  <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 md:py-24 lg:px-20">
+    <header class="flex flex-col gap-3.5">
+      <p class="mono-label text-[11px] font-semibold text-accent">
+        02 / Experience
+      </p>
+      <h2 class="font-serif text-4xl font-medium leading-tight text-ink">
+        Where I've worked
+      </h2>
+    </header>
+
+    <ol class="mt-12">
+      {
+        experience.map((role) => (
+          <li class="flex flex-col gap-3 border-t border-divider py-7 md:flex-row md:gap-12">
+            <div class="flex shrink-0 flex-col gap-1 md:w-52">
+              <span class="font-mono text-[13px] font-semibold text-ink">
+                {role.period}
+              </span>
+              <span class="font-mono text-[11px] text-ink-4">
+                {role.location}
+              </span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 class="font-serif text-xl font-medium text-ink md:text-[22px]">
+                {role.title}
+              </h3>
+              <p class="mono-label text-[11px] font-semibold text-accent">
+                {role.company}
+              </p>
+              <p class="max-w-2xl text-[15px] leading-relaxed text-ink-2">
+                {role.description}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+import { work } from "../data/work";
+---
+
+<section id="work" class="bg-canvas">
+  <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 md:py-24 lg:px-20">
+    <header class="flex flex-col gap-3.5">
+      <p class="mono-label text-[11px] font-semibold text-accent">
+        03 / Selected work
+      </p>
+      <h2 class="font-serif text-4xl font-medium leading-tight text-ink">
+        Selected work
+      </h2>
+    </header>
+
+    <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+      {
+        work.map((item) => {
+          const Tag = item.link ? "a" : "div";
+          return (
+            <Tag
+              href={item.link}
+              target={item.link ? "_blank" : undefined}
+              rel={item.link ? "noopener noreferrer" : undefined}
+              class={`flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 transition-colors ${
+                item.link ? "hover:border-accent" : ""
+              }`}
+            >
+              <div
+                class="flex h-44 items-center justify-center overflow-hidden rounded-lg bg-control"
+                style={
+                  item.image
+                    ? `background-image:url(${item.image});background-size:cover;background-position:top;`
+                    : ""
+                }
+              >
+                {!item.image && (
+                  <span class="mono-label text-[10px] font-semibold text-ink-5">
+                    Preview
+                  </span>
+                )}
+              </div>
+              <h3 class="font-serif text-xl font-medium text-ink">{item.name}</h3>
+              <p class="text-sm leading-relaxed text-ink-2">{item.description}</p>
+              <div class="mt-auto flex flex-wrap gap-3 pt-1">
+                {item.tags.map((tag) => (
+                  <span class="mono-label text-[10px] font-medium text-accent">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </Tag>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
